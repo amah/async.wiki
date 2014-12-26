@@ -3,7 +3,7 @@ layout: default
 title: async4j documentation
 ---
 
-**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+**Table of Contents**
 
 - [title: async4j documentation](#title-async4j-documentation)
 	- [Introduction](#introduction)
