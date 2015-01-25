@@ -1,1 +1,1 @@
-Async4j is a lightweigth library to write performant and responsive program using asynchronous programingénieur modem. 
+Async4j is a lightweigth library that provide a set of tools to write asynchrinous program. It makes use of callback as completion handler of asynchronous function and provide a set of constructs such for loop, try catch etc to ease the expression of asynchtonous code.
