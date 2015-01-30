@@ -1,3 +1,4 @@
 Async4j is a lightweigth library that provide a set of tools to write asynchronous program. It is based on callback completion handler model and build a set of constructs such for loop, try catch etc to ease the expression of asynchronous code. It also provides the parallel for loop construct that make the multithreading more intuitive and more intuitive. the combination of asynchronous programming model and parallelism is the fondation of high performant and responsive applications while make ab effitient use if system resources.
 
+async4j library is written in Java language and can be used as is from most of jvm languages. However, a specific port is written for scala to take advantage of languge expressiveness and facilties it provides to define domain specific language. This document describe concepts and patterns as implemented in Java. The section 'Scala' explain scala specifities. dedicated section section 
 
