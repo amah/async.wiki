@@ -68,7 +68,7 @@ The method `error()` is called to notify exception which is passed with the type
 Most of times, you won't need to implement the Callback interface but the Asynchronous function interface `FunctionAsync` described in the next section. The callback implementation are intinded to hold execution flow logics to implement asynchronous contruct. For instance the asynchronous try-catch-finally construct is implemented through CatchCallback and FinallyCallack, more detail on this in excpetion handling section.
 
 #### Asynchronous function
-An asynchronous function is a simple function which accept at least a callback object plus zero or more parameters and notify the callback on completion. Async4j defines the `FunctionAsync` interface to be used along with asynchronous constructs:
+An asynchronous function is a simple function which take as parameter a callback object and notify it on completion. Spepcifically, Async4j defines the `FunctionAsync` interface to be used along with asynchronous constructs:
 
     public interface FunctionAsync<T, R>{
     	public void apply(Callback<? super R> k, T t);
