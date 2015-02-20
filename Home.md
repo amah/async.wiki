@@ -62,27 +62,18 @@ The callback is the core concepts of the async4j library and is defined by the `
      public void error(Throwable t);
     }
 
-It used as an observer of an asynchronous processing completion. The method `completed()` 
-is used to notify a normal completion along with the result of type 'R'. The method 
-`error()` is used to notify exception if any. 
-To be noticed, the general form of callback interface may declare zero or more than one
-result types:
-
-{% highlight java %}
-public interface Callback[N]<R1,...,RN>{
-  public void completed(R1 r1,...,RN rn);
-  public void error(Throwable t);
-}
-{% endhighlight %}
- 
-
-The callback is intended to implement asynchronous flow logics like if-then-else, try-catch-finally
-and not application logic which should be coded in asynchronous functions defined below.
+As a completion handler, it is an observer of an asynchronous function completion. 
+The method `completed()` is called on normal completion. The outcome of the completed function is passed as parameter of generic 'R'. 
+The method `error()` is called to notify exception which is passed with the type `java.lang.Throwable`.
+Most of times, you won't need to implement the Callback interface but the Asynchronous function interface `FunctionAsync` described in the next section. The callback implementation are intinded to hold execution flow logics to implement asynchronous contruct. For instance the asynchronous try-catch-finally construct is implemented through CatchCallback and FinallyCallack, more detail on this in excpetion handling section.
 
 #### Asynchronous function
-An asynchronous function is a simple function which accept a callback object as parameter plus zero, 
-one or more arguments and produce a result by calling the callback object with following contract we will
-refer to as __asynchrony contract__:
+An asynchronous function is a simple function which accept at least a callback object plus zero or more parameters and notify the callback on completion. Async4j defines the `FunctionAsync` interface to be used along with asynchronous constructs:
+
+    public interface FunctionAsync<T, R>{
+    	public void apply(Callback<? super R> k, T t);
+    }
+
 
 * the callback object passed as parameter must be called one and only one time.
 * on successful completion, the callback method `completed(R r)` must be called with the result object.
