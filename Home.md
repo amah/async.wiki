@@ -28,10 +28,8 @@ title: async4j documentation
 			- [Asynchronous Flow Controller](#asynchronous-flow-controller)
 
 ### Introduction
-When it comes to address application responsiveness, one of possible 
-optimization consists to move long lasting operation to a background process,
-the goal is to keep the critical execution path as short as possible.
-A well known example is in GUI implementations where worker threads  
+When it comes to address application responsiveness, an optimization consists in keeping critical execution path short as possible and moving long lasting operation to a background process.
+A well known example is implementations of responsive GUI. For some When a user click a buton,  where worker threads  
 are used to run long commands and keep the event dispatcher thread 
 dedicated to UI specific tasks. 
 
@@ -53,19 +51,16 @@ asynchronous operations easily using constructs inspired from synchronous progra
 ### Concepts
 This section presents main concepts used in the async4j library implementation. 
 They are all around callback objects and asynchronous functions which are not
-very new concepts, but async4j introduce specific usage patterns you should 
+very new concepts. However, async4j introduce specific usage patterns you should 
 understand to use the library properly. 
- 
-#### Callbacks
-The callback is the core concepts of the async4j library and is defined by 
-the `Callback<R>` interface as following:
 
-{% highlight java %}
-public interface Callback<R>{
-  public void completed(R result);
-  public void error(Throwable t);
-}
-{% endhighlight %}
+#### Callbacks
+The callback is the core concepts of the async4j library and is defined by the `Callback<R>` interface as following:
+
+    public interface Callback<R>{
+     public void completed(R result);
+     public void error(Throwable t);
+    }
 
 It used as an observer of an asynchronous processing completion. The method `completed()` 
 is used to notify a normal completion along with the result of type 'R'. The method 
